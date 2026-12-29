@@ -1,0 +1,6 @@
+Last-arrival counts agree with direct joint counts through n=7.
+All marginals agree with the binomial sum through n=100.
+161700 triples 2 <= i < j <= n <= 100: negative covariance in every case.
+Finite check only. It does not establish general negative association.
+n=100, i=46, j=47: 3/10^6 < covariance of conditional means < 4/10^6.
+The unconditional covariance lies strictly between -15/1000 and -14/1000.

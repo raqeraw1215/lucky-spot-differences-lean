@@ -1,0 +1,496 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173753}
+\definecolor{link}{HTML}{145978}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Higher differences and dependence for lucky parking spots},
+ pdfauthor={AI-assisted research manuscript}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Lucky parking spots}}
+\fancyhead[R]{\small\color{ink}29 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\repo}[2]{\href{https://github.com/raqeraw1215/lucky-spot-differences-lean/blob/main/#1}{#2}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Higher differences and dependence\\[3pt]for lucky parking spots\par}
+\vspace{7pt}
+{\large A fixed position on streets of increasing length\par}
+\vspace{7pt}
+{\small Research manuscript \quad$\cdot$\quad 29 December 2026\par}
+\end{center}
+
+\begin{abstract}
+For a uniform parking function of length \(n\), let \(p_n(j)\) be the probability
+that the occupant of spot \(j\) requested it. We prove that for every fixed
+\(j\ge2\), the positive deficit \((j+1)/(2j)-p_n(j)\) and its logarithm
+have strictly alternating forward differences of every positive order,
+starting at \(n=j\). The same signs hold for every positive real power of
+the deficit. The proof locates all the zeros of the polynomial in a known
+one-spot count and splits a logarithmic derivative into positive terms.
+Conditioning on luck throughout a terminal interval gives a uniform shorter
+parking word after deletion. Consequently each earlier spot other than
+the first is strictly negatively correlated with luck of the whole interval.
+The results are formalized in Lean~4.
+\end{abstract}
+
+\section{Which variable changes?}
+A word of length \(n\) in \(\{1,\ldots,n\}\) lists the preferences of cars in
+arrival order. Each car takes the first vacant spot at or to the right of its
+preference. Choose uniformly among the words for which every car parks.
+Write \(L_j\) for the event that the car occupying \emph{spot} \(j\)
+requested \(j\), and put \(p_n(j)=\PP_n(L_j)\). The occupant's arrival
+rank can vary.
+
+Schubr~\cite{Schubr} proved \(p_n(j)>p_n(j+1)\) on a fixed street.
+We keep the position fixed as the street grows. For \(j\ge2\), set
+\[
+ D_j(n)=\frac{j+1}{2j}-p_n(j),\qquad
+ \Delta f(n)=f(n+1)-f(n).
+\]
+The reference value is the chance that a specified spot is lucky when
+\(j\) cars fill a circle of \(j\) spots. The fixed-\(j\) limit on the line is strictly smaller~\cite{Romman,Wang}.
+
+\begin{theorem}[Higher differences]\label{thm:sign}
+For integers \(2\le j\le n\) we have \(D_j(n)>0\). For every integer \(h\ge1\)
+and every real \(s>0\),
+\begin{equation}\label{eq:sign}
+ (-1)^h\Delta^h\log D_j(n)>0,\qquad
+ (-1)^h\Delta^h(D_j^s)(n)>0 .
+\end{equation}
+Here \(\log\) is the natural logarithm and \(D_j^s\) denotes the pointwise power.
+In particular, \(s=1\) gives the signs for \(D_j\) itself.
+\end{theorem}
+
+Write \(B_{m,n}=\bigcap_{k=m+1}^n L_k\) for the event that the final
+\(n-m\) spots are all lucky.
+\begin{theorem}[Conditioning]\label{thm:tail}
+If \(1\le m<n\), then \(\PP_n(B_{m,n})>0\). Given \(B_{m,n}\), erasing
+all preferences greater than \(m\) leaves a uniform parking function of length
+\(m\). In particular, for \(2\le j\le m<n\),
+\begin{equation}\label{eq:cond}
+ \PP_n(L_j\mid B_{m,n})=p_m(j)<p_n(j),\qquad
+ \Cov_n(\ind_{L_j},\ind_{B_{m,n}})<0.
+\end{equation}
+Taking \(m=n-1\) gives \(\Cov_n(\ind_{L_j},\ind_{L_n})<0\) for \(2\le j<n\).
+For \(j=1\) both probabilities equal one and the covariance is zero.
+\end{theorem}
+
+\newpage
+\paragraph{A three-spot example.}
+Of the \(16\) successful words on three spots, \(11\) have \(L_2\),
+\(9\) have \(L_3\) and \(6\) have both. Thus
+\[
+ \PP_3(L_2\mid L_3)=\frac69=\frac23=p_2(2)<\frac{11}{16},
+ \qquad \Cov_3(\ind_{L_2},\ind_{L_3})=-\frac3{256}.
+\]
+For the first three street lengths at this position,
+\(D_2(2)=1/12,\ D_2(3)=1/16,\ D_2(4)=27/500\).
+The second differences are \(37/3000\) for the deficit and
+\(\log(144/125)\) for its logarithm.
+
+\paragraph{Prior work and proof strategy.}
+Butler, Hadaway, Lenius, Martens and Moats~\cite{Butler} asked for the
+polynomial form of the count in Conjecture~13. Patel~\cite{Patel} gave a
+solution. Romman~\cite{Romman} and Wang~\cite{Wang} give explicit binomial
+sums and Lean proofs. A report in the ProveIt repository~\cite{Report}
+also obtains an expansion at fixed \(j\) and distinguishes eventual approach
+from below from monotonicity on the full domain. Studies of prescribed lucky cars and of possible outcomes~\cite{Harris,Ferreri} distinguish those statistics
+from the marginal considered here.
+
+For Theorem~\ref{thm:sign} it suffices to find a real continuation whose
+negative logarithmic derivative is strictly completely monotone. We first
+factor the polynomial in the count. Each zero then pairs with one unit
+interval in a telescoping sum. For Theorem~\ref{thm:tail}, the first-order
+sign supplies the strict inequality after a counting argument supplies the
+identity. The deletion idea already occurs in \cite[Lemma~9, right column]{Butler}.
+
+\section{From preferences to an exact deficit}
+Let \(F_n\) be the total number of successful words, with \(F_0=1\), and
+\(G(n,j)\) the number with \(L_j\). Put \(M=n+1\) and \(r=M-j\).
+
+\begin{proposition}[One-spot enumeration {\cite{Romman,Wang}}]\label{prop:count}
+For \(1\le j\le n\), \(F_n=M^{n-1}\) and
+\begin{equation}\label{eq:count}
+ 2jG(n,j)=(j+1)M^{n-1}-
+ \sum_{k=0}^{j-2}\binom nk j^k r^{n-1-k}.
+\end{equation}
+The sum is empty at \(j=1\).
+\end{proposition}
+
+\begin{proof}
+We give the counting argument of Romman~\cite{Romman} to specify precisely
+the input to our proof. Parking \(s\) cars on a circle of \(b+1\) spots,
+\(0\le s\le b\), leaves \(b+1-s\) vacancies. By rotation, the fraction of
+words leaving the last spot vacant is \((b+1-s)/(b+1)\). These are exactly
+the words successful on a line of \(b\) spots, since no car can pass a
+vacancy. Taking \(s=b=n\) proves the formula for \(F_n\).
+When \(j=1\), every successful word has \(L_1\), giving \eqref{eq:count}.
+
+For \(j\ge2\) first allow any number \(\ell\) of requests on \(j\) spots.
+Cars finding no place leave. When \(\ell\ge j\), the fraction of words
+making the last spot lucky is \(K_j=(j+1)/(2j)\). Indeed, on a circle
+the \(a\)-th car is lucky with probability \((j-a+1)/j\) for \(1\le a\le j\).
+Sum over cars and divide by \(j\) by symmetry. The first wrap can occur
+only after spot \(j\) has filled, so the line gives the same result.
+
+\newpage
+To impose complete occupation on the lower block, separate the words
+according to their first vacancy. For \(0\le i\le\min(\ell,j-2)\)
+write \(b_i=j-i-1\) and define
+\[
+ T_i=\binom{\ell}{i}F_i b_i^{\ell-i},\qquad
+ E_j(\ell)=K_j j^\ell-\sum_i T_i K_{b_i}.
+\]
+Here \(K_b=(b+1)/(2b)\) for every positive block length \(b\). The quantity
+\(T_i\) counts words whose first vacancy is \(i+1\). Precisely \(i\)
+preferences lie below this vacancy and form a successful word there.
+All remaining preferences lie above it. When \(\ell\ge j\), the upper word
+has at least \(b_i\) letters. Subtracting the cases with a vacancy before
+\(j\) shows that \(E_j(\ell)\) counts words filling all \(j\) spots with \(L_j\).
+
+When \(\ell<j-1\) there are at least two vacancies, so these cases exhaust
+all words. Given the first vacancy \(i+1\), the \(\ell-i\) upper letters
+are arbitrary among \(b_i\) choices. Counting all words and all occurrences
+of the letter \(j\) therefore gives
+\[
+ \sum_i T_i=j^\ell,\qquad
+ \sum_i T_i(\ell-i)/b_i=\ell j^{\ell-1}.
+\]
+Using \(\ell-i=(\ell-j+1)+b_i\) in the second equality and
+\(2K_{b_i}=1+1/b_i\) in the definition of \(E_j\) gives
+\begin{equation}\label{eq:short}
+ (\ell-j+1)E_j(\ell)=j^\ell/(2j) \qquad(0\le\ell<j-1).
+\end{equation}
+
+Return to length \(n\). If \(\ell\) letters are at most \(j\), these letters
+must fill the lower block. The others must park successfully by themselves
+on the upper \(r-1\) spots. This suffices because the \(\ell-j\) overflow
+cars enter at the first upper spot and may be parked last for the purpose
+of testing success. Swapping consecutive requests preserves the set of
+remaining vacancies. Distinct first choices leave each other available,
+and a common choice leaves the next vacancy for the second car in either
+order. A request that already fails cannot gain a place by waiting.
+Upper preferences never affect lower luck. By interleaving and the circle
+count,
+\[
+ G(n,j)=\sum_{\ell=j}^{n}\binom n\ell E_j(\ell)
+             (\ell-j+1)r^{n-\ell}/r .
+\]
+Extend this sum to \(\ell=0\). For each fixed \(i\), after choosing its \(i\)
+positions, the remaining \(n-i\) positions carry binomial weights with
+parameters \(b_i,r\). Indeed, write \(v=\ell-i\) and use
+\(\binom n\ell\binom\ell i=\binom ni\binom{n-i}v\).
+Apart from a fixed factor, the contribution of this \(i\) is
+\[
+ \sum_{v=0}^{n-i}\binom{n-i}v b_i^v r^{n-i-v}(v-b_i)
+ = (n-i)b_i(b_i+r)^{n-i-1}-b_i(b_i+r)^{n-i}=0
+\]
+because \(b_i+r=n-i\). Thus every subtraction in \(E_j\) cancels.
+For the leading term, the corresponding mean of \(\ell\) is \(nj/M\).
+Its contribution is
+\[
+ \frac{K_j M^n}{r}\left(\frac{nj}{M}-j+1\right)=K_j M^{n-1}.
+\]
+The extra term at \(j-1\) vanishes. Removing the others by \eqref{eq:short}
+gives \eqref{eq:count}.
+\end{proof}
+
+\newpage
+\section{The zeros of the correction polynomial}
+For real \(x\), interpret \(\binom{x-1}{k}\) as the falling product of
+\(k\) factors beginning at \(x-1\), divided by \(k!\). Define
+\[
+ H_j(x)=\sum_{k=0}^{j-2}\binom{x-1}{k}j^k(x-j)^{j-2-k}.
+\]
+Dividing \eqref{eq:count} by \(2jM^{n-1}\) and factoring out
+\(r^r\), using \(n-1-k=r+(j-2-k)\), gives
+\begin{equation}\label{eq:bridge}
+ D_j(n)=\frac{(M-j)^{M-j}H_j(M)}{2j M^{M-2}} .
+\end{equation}
+Thus it is the position of the zeros, beyond the degree alone, that can
+control the logarithm.
+
+\begin{lemma}[Root location]\label{lem:roots}
+For \(j\ge2\) the polynomial \(H_j\) has degree \(j-2\), with a positive
+leading coefficient \(c_j\). There are numbers \(\beta_u\in(u,u+1)\),
+\(1\le u\le j-2\), such that
+\[
+ H_j(x)=c_j\prod_{u=1}^{j-2}(x-\beta_u).
+\]
+In particular all its zeros are simple and \(H_j(x)>0\) for \(x>j\).
+\end{lemma}
+\begin{proof}
+Each term has degree at most \(j-2\). At an integer \(1\le u\le j-1\),
+all terms with \(k\ge u\) vanish. Factoring the remaining sum gives
+\begin{align*}
+ H_j(u)
+ &= (u-j)^{j-1-u}
+    \sum_{k=0}^{u-1}\binom{u-1}{k} j^k(u-j)^{u-1-k} \\
+ &= u^{u-1}(u-j)^{j-1-u}.
+\end{align*}
+The values are nonzero, alternate in sign, and end with a positive value at
+\(u=j-1\). The intermediate value theorem gives at least one root in
+each of the \(j-2\) indicated open intervals. These distinct roots exhaust
+the degree bound. Evaluating the factorization at \(j-1\) gives \(c_j>0\).
+For \(j=2\) we have \(H_2=1\) and the product is empty.
+\end{proof}
+
+\paragraph{Two small positions.}
+For \(j=2\), \eqref{eq:bridge} becomes
+\(D_2(n)=\tfrac14(1-2/M)^{M-2}\).
+For \(j=3\), \(H_3(x)=4x-6\), so the sole root is \(3/2\).
+In both cases the first permissible length gives \(M-j=1\).
+
+\section{A real continuation}
+For \(x>j\), define the positive function
+\[
+ d_j(x)=\frac{(x-j)^{x-j}H_j(x)}{2j x^{x-2}} .
+\]
+All real powers here have positive bases. By \eqref{eq:bridge},
+\(d_j(n+1)=D_j(n)\). We call a smooth function \(f\) on an open ray
+\emph{strictly completely monotone} if
+\((-1)^q f^{(q)}(x)>0\) throughout the ray for every integer \(q\ge0\).
+
+\newpage
+\begin{lemma}[A finite decomposition]\label{lem:slope}
+The function \(g_j=-(\log d_j)'\) is strictly completely monotone on
+\((j,\infty)\).
+\end{lemma}
+\begin{proof}
+We pair each pole with a unit interval. Differentiating the factorization in
+Lemma~\ref{lem:roots} gives
+\[
+ g_j(x)=\log x-\log(x-j)-\frac2x
+                  -\sum_{u=1}^{j-2}\frac1{x-\beta_u}.
+\]
+Set \(a_0=a_1=0\), and \(a_k=\beta_{k-1}\) for \(2\le k\le j-1\).
+In particular \(a_k\le k\). The logarithms telescope, giving
+\begin{equation}\label{eq:block}
+ g_j(x)=\sum_{k=0}^{j-1}
+ \left(\log(x-k)-\log(x-k-1)-\frac1{x-a_k}\right).
+\end{equation}
+For \(y>1\) let \(\phi(y)=\log y-\log(y-1)-1/y\). The summand in
+\eqref{eq:block} is exactly
+\[
+ \phi(x-k)+\frac{k-a_k}{(x-k)(x-a_k)} .
+\]
+We have \(\phi(y)>0\) by the strict bound
+\(\log(1-1/y)<-1/y\). A single derivative gives
+\[
+ -\phi'(y)=\frac{1}{(y-1)y^2}.
+\]
+Every reciprocal \(1/(x-a)\) is strictly completely monotone for \(x>a\),
+since its signed derivative of order \(q\) equals \(q!/(x-a)^{q+1}\).
+Products preserve strict complete monotonicity by the Leibniz rule.
+Thus \(\phi\) has all the required signs. The extra term in each summand
+either vanishes or is a positive multiple of a product of reciprocals.
+Since \(x>j\) implies \(x-k>1\), each summand has strict signs on the whole
+ray. Their sum has them as well.
+\end{proof}
+
+\begin{theorem}[Positive powers and arbitrary steps]\label{thm:continuous}
+On \(x>j\), each \(d_j^s\), \(s>0\), is strictly completely monotone.
+The logarithm \(\log d_j\) has strictly alternating derivatives of positive
+orders. Define \(R_t f(x)=f(x)-f(x+t)\). For every integer \(h\ge1\) and
+all positive real steps \(t_1,\ldots,t_h\),
+\[
+ R_{t_h}\cdots R_{t_1}\log d_j(x)>0,\qquad
+ R_{t_h}\cdots R_{t_1} d_j^s(x)>0.
+\]
+\end{theorem}
+\begin{proof}
+Write \(f=d_j^s\). Then \(f>0\) and \(-f'=s\,g_j f\). If the signs of
+\(f\) hold through order \(q\), the identity
+\[
+ (-1)^{q+1}f^{(q+1)}
+   =s\sum_{\ell=0}^q\binom q\ell
+      \bigl((-1)^\ell g_j^{(\ell)}\bigr)
+      \bigl((-1)^{q-\ell}f^{(q-\ell)}\bigr)
+\]
+makes the next sign strict by Lemma~\ref{lem:slope}. This proves the
+claim for \(f\) by induction. The derivative signs of \(\log d_j\) follow
+directly from \(-(\log d_j)'=g_j\).
+
+If \(-v'\) is strictly completely monotone, every
+\((-1)^qv^{(q)}\), \(q\ge0\), has strictly negative derivative.
+By the mean value theorem it strictly decreases. Its value at \(x\) therefore
+exceeds its value at \(x+t\) for \(t>0\). This proves strict complete
+monotonicity of \(R_t v\), even without a sign hypothesis on \(v\).
+Apply this first to \(\log d_j\) and \(f\), then to each successive difference.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sign}]
+Take \(x=n+1\) and all steps equal to one. Then \(R_1=-\Delta\) on the
+sampled sequence, and \eqref{eq:bridge} gives the required identification.
+The smallest sample \(x=j+1\) already lies in the open ray.
+\end{proof}
+
+\section{Conditioning on the final spots}
+\begin{lemma}[Deletion of one request]\label{lem:delete}
+For \(n\ge2\), successful words of length \(n\) having \(L_n\) correspond
+bijectively to a successful word of length \(n-1\) together with an insertion
+index in \(\{1,\ldots,n\}\). The bijection preserves every earlier lucky
+indicator.
+\end{lemma}
+\begin{proof}
+A car requesting \(n\) must park at \(n\) in any successful word. Hence
+on \(L_n\) this request occurs exactly once. The other cars all park below
+\(n\). On deleting the request and the spot, those cars see exactly the same
+lower vacancies at each arrival, by induction in their original order.
+Conversely, insert the letter \(n\) anywhere in a successful shorter word.
+Every original car still finds its original spot. The inserted car takes
+the free final spot. These operations are inverse because the inserted
+letter can be recognized uniquely.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+Delete requests for \(n,n-1,\ldots,m+1\) successively.
+Lemma~\ref{lem:delete} ensures that the next deletion remains possible.
+Reverse insertion gives the same \(n!/m!\) extensions of every shorter
+word. In particular
+\begin{equation}\label{eq:size}
+ \PP_n(B_{m,n})=\frac{n!\,F_m}{m!\,F_n}>0.
+\end{equation}
+More explicitly, if \(A\) is any collection of successful shorter words,
+the number of extensions whose restriction lies in \(A\) is
+\((n!/m!)|A|\). Dividing by \((n!/m!)F_m\) gives \(|A|/F_m\). Earlier lucky indicators agree with those of
+this word, so \(\PP_n(L_j\mid B_{m,n})=p_m(j)\).
+
+For \(j\ge2\), Theorem~\ref{thm:sign} with \(s=h=1\) says
+\(D_j(k)>D_j(k+1)\) for every \(k\ge j\). Subtracting from the common
+reference value and iterating gives \(p_m(j)<p_n(j)\). Hence
+\[
+ \Cov_n(\ind_{L_j},\ind_{B_{m,n}})
+   =\PP_n(B_{m,n})\bigl(p_m(j)-p_n(j)\bigr)<0 .
+\]
+At \(m=n-1\), \(B_{m,n}=L_n\). Only a request for spot one can fill
+that spot, so its indicator is identically one, even after conditioning.
+\end{proof}
+
+\paragraph{What happens for two arbitrary spots?}
+Theorem~\ref{thm:tail} conditions on an entire terminal interval.
+Replacing it by a single interior spot requires a further argument.
+For example, let \(V\) be the spot occupied by the last arriving car.
+In the exact finite check at \(n=100\), the covariance of the two conditional
+means \(\PP_n(L_{46}\mid V)\) and \(\PP_n(L_{47}\mid V)\) lies between
+\(3\cdot10^{-6}\) and \(4\cdot10^{-6}\), even though the unconditional
+indicator covariance lies between \(-0.015\) and \(-0.014\).
+Thus one cannot simply assign a nonpositive sign to both terms of the
+law of total covariance under this conditioning.
+
+\section{Formalization and scope}
+The \href{https://github.com/raqeraw1215/lucky-spot-differences-lean}{companion repository}
+uses Lean~4.33.1 and pins Mathlib at revision \texttt{0df444a360ea}.
+The finite model uses lists of length \(n\) over \(0,\ldots,n-1\) and removes
+the first eligible vacancy at each step. The public index \(j\) refers to list
+label \(j-1\). The source proves that filling the street is equivalent to
+success of every car. Uniform probabilities are ratios of finite counts.
+
+The build includes the exact enumeration from Romman's Apache-licensed
+development~\cite{Romman}, with compatibility edits documented in
+\repo{vendor/romman/README.md}{the source notes}. The new files use this
+count, locate the zeros, derive the signs, and prove the deletion count for
+an arbitrary predicate on the shorter word. In Lean, the deletion count
+uses a sum over interleavings. The proof of the signs uses finite towers
+of derivatives and connects them to Mathlib's derivative and difference
+operators. The \repo{THEOREMS.md}{declaration map} links the statements to
+their proofs. The combined result is \texttt{Lucky.lucky\_spot\_theorem}.
+
+\newpage
+\paragraph{Formal statements.}
+The following entry points are in the namespace \texttt{Lucky}.
+The first argument of the Lean functions \texttt{p} and \texttt{D} is the
+fixed position, followed by the length.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration \\
+\midrule
+Equation~\eqref{eq:bridge} & \texttt{deficit\_formula}\\
+Lemma~\ref{lem:roots} & \texttt{H\_roots}, \texttt{H\_factor}\\
+Lemma~\ref{lem:slope} & \texttt{log\_slope}\\
+Theorem~\ref{thm:continuous} & \texttt{real\_derivatives}, \texttt{real\_power\_differences}\\
+Theorem~\ref{thm:sign} & \texttt{higher\_differences}, \texttt{powered\_forward}\\
+Lemma~\ref{lem:delete} (count and preservation) & \texttt{one\_step\_count}, \texttt{hit\_low}\\
+Theorem~\ref{thm:tail} & \texttt{conditioned\_word}, \texttt{tail\_strict}, \texttt{cov\_last\_neg}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Finite checks.}
+An independent simulation runs through all preference words up to length
+seven and checks the full conditional distribution of earlier lucky
+indicators. A rational calculation checks both signs for
+\(2\le j\le n,\ 1\le h\le11,\ n+h\le40\). For logarithms it compares
+products of rational numbers. A separate
+\repo{checks/pairs.py}{last-arrival recurrence} finds negative covariance
+for all \(161{,}700\) triples \(2\le i<j\le n\le100\). These finite checks
+are outside the Lean results. They do not establish general pairwise
+negativity or negative association.
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the arguments, wrote the new Lean proofs and
+checks, and drafted this manuscript from a supplied problem statement.
+That statement suggested the polynomial, the sign changes at integers,
+the comparison with interval endpoints and the deletion approach.
+The machine checks concern the formal statements and do not certify
+priority or constitute peer review.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Butler}
+S.~Butler, K.~Hadaway, V.~Lenius, P.~Martens and M.~Moats,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL29/Hadaway/had3.pdf}{Lucky cars and lucky spots in parking functions},
+\emph{J. Integer Seq.} \textbf{29} (2026), Article 26.1.1.
+Preprint \href{https://arxiv.org/abs/2412.07873}{arXiv:2412.07873} (2024).
+
+\bibitem{Ferreri}
+M.~Ferreri, P.~E. Harris, L.~Martinez and E.~Swartz,
+\href{https://arxiv.org/abs/2508.13917}{Enumerating vector parking functions and their outcomes based on specified lucky cars},
+arXiv:2508.13917v2 (2025).
+
+\bibitem{Harris}
+P.~E. Harris and L.~Martinez,
+\href{https://arxiv.org/abs/2410.08057}{Parking functions with a fixed set of lucky cars},
+arXiv:2410.08057v2 (2024).
+
+\bibitem{Patel}
+S.~Patel, \href{https://mathdb.com/p/mee2f2476ac7/the-polynomial-form-conjecture-for-lucky-spots-in-parking-fu}{A polynomial formula for every lucky parking spot},
+MathDB solution, 21 August 2026.
+
+\bibitem{Report}
+ProveIt, \href{https://github.com/VladimirReshetnikov/ProveIt/blob/94c980c0da840398294a78096fc78021a4150b37/SetTheory/Cardinals/docs/reports/enumerative-combinatorics/lucky-parking-spots/article.tex}{An explicit formula for lucky parking spots},
+research report prepared for V.~Reshetnikov, 19 September 2026.
+
+\bibitem{Romman}
+A.~Romman,
+\href{https://github.com/aliromman/math/tree/8788c03370e826d85caef6c0b6cb485924351faf/conjectures/LuckySpots}{Proof of Butler, Hadaway, Lenius, Martens and Moats's Conjecture 13 on lucky spots in parking functions},
+online manuscript and Lean sources (2026).
+
+\bibitem{Schubr}
+S.~Schubr, \href{https://research.luminaryoddities.org/LO-2026-0806/v/1}{Strict decrease and the half-probability threshold for lucky parking spots},
+Luminary Research Archive, LO-2026-0806, edition 1, 27 December 2026.
+
+\bibitem{Wang}
+X.~Wang,
+\href{https://github.com/vexpaer/justsomepaper/tree/aa5b8e9b20b4ab3bd4c4c5b44c834ec178c87d1c/formalizations/lucky-spots-parking-functions}{Closed-form enumeration and asymptotics of lucky spots in parking functions},
+archived manuscript and Lean sources (2026).
+\end{thebibliography}
+\end{document}

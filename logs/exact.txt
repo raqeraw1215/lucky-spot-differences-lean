@@ -1,0 +1,9 @@
+n=1: 1 words, 1 successful; marginals, subword fibers and tails OK
+n=2: 4 words, 3 successful; marginals, subword fibers and tails OK
+n=3: 27 words, 16 successful; marginals, subword fibers and tails OK
+n=4: 256 words, 125 successful; marginals, subword fibers and tails OK
+n=5: 3125 words, 1296 successful; marginals, subword fibers and tails OK
+n=6: 46656 words, 16807 successful; marginals, subword fibers and tails OK
+n=7: 823543 words, 262144 successful; marginals, subword fibers and tails OK
+All 2 <= j <= n <= 40: polynomial and positive deficit OK
+6226 triples with 1 <= h <= 11, n+h <= 40: both signs OK

@@ -1,0 +1,113 @@
+Source scan passed for 25 Lean files.
+SHA-256 of Lean sources and pins (LF): a90299ee8b4d21c36afa68109d9f4593f979e06ec961276dd0f13c439d7e854d
+$ lake env lean --version
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ lake build
+✔ [2286/2293] Built conjectures.LuckySpots.Statement (11s)
+✔ [2287/2293] Built Lucky.Calculus (14s)
+✔ [2288/2301] Built Lucky.Roots (16s)
+✔ [2289/2306] Built conjectures.LuckySpots.Expansion (7.3s)
+✔ [2291/2312] Built conjectures.LuckySpots.WordSums (8.9s)
+✔ [2292/2312] Built Lucky.Blocks (13s)
+✔ [2294/2312] Built conjectures.LuckySpots.Binomial (10s)
+✔ [2295/2312] Built conjectures.LuckySpots.Parking (8.3s)
+✔ [2296/2312] Built conjectures.LuckySpots.Cut (9.4s)
+✔ [2297/2312] Built conjectures.LuckySpots.FirstEmpty (9.5s)
+✔ [2298/2312] Built Lucky.Profile (14s)
+✔ [2299/2312] Built conjectures.LuckySpots.CountCut (10s)
+✔ [2300/2312] Built conjectures.LuckySpots.Circle (11s)
+✔ [2301/2312] Built conjectures.LuckySpots.Moments (11s)
+✔ [2302/2312] Built conjectures.LuckySpots.CircleSums (13s)
+✔ [2303/2312] Built conjectures.LuckySpots.Pollak (9.3s)
+✔ [2304/2312] Built conjectures.LuckySpots.Global (8.0s)
+✔ [2305/2312] Built conjectures.LuckySpots.Solution (7.6s)
+✔ [2306/2312] Built Lucky.Model (11s)
+✔ [2307/2312] Built Lucky.Deletion (12s)
+✔ [2308/2312] Built Lucky.Differences (12s)
+✔ [2309/2312] Built Lucky.Operators (12s)
+✔ [2310/2312] Built Lucky.Conditioning (13s)
+✔ [2311/2312] Built Lucky (12s)
+Build completed successfully (2312 jobs).
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+$ lake env lean Audit.lean
+'LuckySpots.closed_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LuckySpots.total_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.success_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.count_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.deficit_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.H_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.H_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.H_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.H_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.H_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.unitGap_cm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.slopeSum_cm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.log_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.power_cm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.real_log_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.real_power_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.log_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.extension_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.unit_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.deficit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.log_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.power_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.deficit_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.strict_increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.hit_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.deletion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.one_step_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.tail_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.tail_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.tail_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.tail_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.conditioned_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.tail_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.tail_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.first_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.mean_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.cov_indicators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.cov_first_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.cov_tail_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.cov_last_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.delta_eq_fwdDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.real_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.powered_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.higher_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.lucky_spot_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 45 declarations use only the allowed standard axioms.
+$ lake env leanchecker --verbose Lucky conjectures.LuckySpots
+replaying conjectures.LuckySpots.WordSums
+replaying conjectures.LuckySpots.Statement
+replaying conjectures.LuckySpots.Solution
+replaying conjectures.LuckySpots.Pollak
+replaying conjectures.LuckySpots.Parking
+replaying conjectures.LuckySpots.Moments
+replaying conjectures.LuckySpots.Global
+replaying conjectures.LuckySpots.FirstEmpty
+replaying conjectures.LuckySpots.Expansion
+replaying conjectures.LuckySpots.Cut
+replaying conjectures.LuckySpots.CountCut
+replaying conjectures.LuckySpots.CircleSums
+replaying conjectures.LuckySpots.Circle
+replaying conjectures.LuckySpots.Binomial
+replaying Lucky
+replaying Lucky.Roots
+replaying Lucky.Profile
+replaying Lucky.Operators
+replaying Lucky.Model
+replaying Lucky.Differences
+replaying Lucky.Deletion
+replaying Lucky.Conditioning
+replaying Lucky.Calculus
+replaying Lucky.Blocks
+Lean kernel replay passed for all 24 project and vendored modules.
+Verification passed.

@@ -1,0 +1,17 @@
+aliromman/math 8788c03370e826d85caef6c0b6cb485924351faf
+LICENSE: unchanged
+NOTICE: unchanged
+conjectures/LuckySpots/Binomial.lean: unchanged
+conjectures/LuckySpots/Circle.lean: matches documented edits
+conjectures/LuckySpots/CircleSums.lean: unchanged
+conjectures/LuckySpots/CountCut.lean: unchanged
+conjectures/LuckySpots/Cut.lean: unchanged
+conjectures/LuckySpots/Expansion.lean: unchanged
+conjectures/LuckySpots/FirstEmpty.lean: unchanged
+conjectures/LuckySpots/Global.lean: matches documented edits
+conjectures/LuckySpots/Moments.lean: unchanged
+conjectures/LuckySpots/Parking.lean: unchanged
+conjectures/LuckySpots/Pollak.lean: matches documented edits
+conjectures/LuckySpots/Solution.lean: matches documented edits
+conjectures/LuckySpots/Statement.lean: unchanged
+conjectures/LuckySpots/WordSums.lean: unchanged
