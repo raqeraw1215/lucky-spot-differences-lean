@@ -46,3 +46,17 @@ import Lucky
 #print axioms Lucky.powered_forward
 #print axioms Lucky.higher_differences
 #print axioms Lucky.lucky_spot_theorem
+
+/- Reflection positivity and the reflected pair bound. -/
+#print axioms Lucky.Mirror.Z_rule
+#print axioms Lucky.Mirror.tilings
+#print axioms Lucky.Mirror.Renewal.split
+#print axioms Lucky.Mirror.Tiling.even_quad
+#print axioms Lucky.Mirror.Tiling.odd_quad
+#print axioms Lucky.Mirror.reflection_psd
+#print axioms Lucky.Mirror.reflection_diagonal
+#print axioms Lucky.Mirror.singleton_correction
+#print axioms Lucky.Mirror.reflected_nonnegative
+#print axioms Lucky.Mirror.Z_pair
+#print axioms Lucky.reflected_bound
+#print axioms Lucky.cov_reflected_neg
