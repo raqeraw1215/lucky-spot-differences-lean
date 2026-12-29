@@ -47,6 +47,8 @@ one-spot count and splits a logarithmic derivative into positive terms.
 Conditioning on luck throughout a terminal interval gives a uniform shorter
 parking word after deletion. Consequently each earlier spot other than
 the first is strictly negatively correlated with luck of the whole interval.
+A reflection argument also gives an explicit negative covariance bound
+for pairs equidistant from opposite ends, excluding the endpoints.
 The results are formalized in Lean~4.
 \end{abstract}
 
@@ -395,6 +397,213 @@ indicator covariance lies between \(-0.015\) and \(-0.014\).
 Thus one cannot simply assign a nonpositive sign to both terms of the
 law of total covariance under this conditioning.
 
+\section{A pair of reflected spots}
+We can handle a single interior spot when it is the reflection of the
+other one. Write \(z_k=F_k/k!\), so that \(z_0=1\). The reflection identity
+of \cite{Report} concerns a sum of two marginals. The following bound
+concerns their joint law.
+
+\begin{theorem}[Reflected pairs]\label{thm:mirror}
+Let \(2\le i<j\) and \(i+j=n+1\). Then
+\begin{equation}\label{eq:mirror}
+ \Cov_n(\ind_{L_i},\ind_{L_j})
+ \le -\frac{z_{j-1}z_{n-j}}{z_n}\bigl(p_n(i)-p_{j-1}(i)\bigr)<0.
+\end{equation}
+\end{theorem}
+The strict sign on the right follows already from Theorem~\ref{thm:sign}.
+To obtain the bound we will use signed weights. The idea is to center
+one indicator and reflect its weights at the second position. A
+nonnegative quadratic form controls the resulting product. A correction
+for an isolated spot will supply the length increment in \eqref{eq:mirror}.
+
+\newpage
+\subsection{A recurrence for marked words}
+Give each spot a letter \(\xi=(\lambda,\mu,\nu)\) of rational weights,
+read as \(\lambda(\xi),\mu(\xi),\nu(\xi)\). For a word \(w\) of \(n\)
+such letters, let \(Z(w)\) be the sum over successful preference words
+of the product of the spot weights, divided by \(n!\).
+At each spot use \(\lambda\) for luck and \(\mu\) otherwise. The third
+weight will be used only in a modified sum. The plain letter
+\(\diamond=(1,1,1)\) gives \(Z(\diamond^n)=z_n\).
+
+Write \(|w|\) for the length. For \(n=|w|\ge1\) we have
+\begin{equation}\label{eq:last}
+ nZ(w)=\sum_{w=u\xi v}
+ \bigl(\lambda(\xi)+|u|\mu(\xi)\bigr) Z(u)Z(v).
+\end{equation}
+Indeed, the final arriving car fills the spot labeled by \(\xi\). No
+earlier car can have passed this spot. The two shorter parking words
+therefore interleave in \(\binom{n-1}{|u|}\) ways. The final request
+has one lucky choice and \(|u|\) unlucky choices. Division by
+\((n-1)!\) gives \eqref{eq:last}. This is the weighted version of the
+last-arrival decomposition used in \cite{Report}.
+
+\begin{lemma}[Decomposition into consecutive blocks]\label{lem:tiles}
+The following rules define three sums \(Z,Q,Y\), each equal to one on the
+empty word. Partition a nonempty word into consecutive blocks, multiply
+the block weights, and sum over the partitions. A block of length at least
+two has the same weight in all three sums,
+\begin{equation}\label{eq:arc}
+ \operatorname{wt}(\xi u\zeta)=
+ \frac{\lambda(\xi) Q(u) \mu(\zeta)}{|u|+2}.
+\end{equation}
+The singleton weights are \(\lambda\) for \(Z\), \(\lambda+\mu\) for \(Q\)
+and \(\nu\) for \(Y\). In particular, \(Z\) from these rules is the
+normalized parking sum, and
+\begin{equation}\label{eq:exterior}
+ Y(w)=Z(w)+\sum_{w=u\xi v} Z(u)(\nu(\xi)-\lambda(\xi))Y(v).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For functions on words use the product
+\((AB)(w)=\sum_{w=uv}A(u)B(v)\) and the operator
+\((\partial A)(w)=|w|A(w)\). The unit is supported at the empty word.
+All products at a given word are finite. A function taking value one on
+the empty word has an inverse by the geometric expansion, and \(\partial\)
+satisfies the product rule by additivity of length. Identify a letter
+weight with the function supported on words of length one. The order of
+multiplication matters, since a split into a prefix and a suffix is ordered.
+
+Start with the parking sum and set \(J=1-Z^{-1}\). Its empty-word
+coefficient is zero, so \(Z=(1-J)^{-1}\) sums sequences of blocks of
+weight \(J\). Equation~\eqref{eq:last} reads
+\(\partial Z=Z\lambda Z+(\partial Z)\mu Z\).
+Differentiating \((1-J)Z=1\) gives
+\((\partial J)Z=(1-J)\partial Z\). Thus
+\begin{align*}
+ \partial J &= Z^{-1}(\partial Z)Z^{-1}\\
+ &=\lambda+Z^{-1}(\partial Z)\mu
+  =\lambda+(\partial J)Z\mu .
+\end{align*}
+Set \(Q=(1-J-\mu)^{-1}=Z(1-\mu Z)^{-1}\).
+Multiplying the last equation on the right by \(Z\) gives
+\((\partial J)Z(1-\mu Z)=\lambda Z\). Consequently
+\((\partial J)Z=\lambda Q\), hence \(\partial J=\lambda+\lambda Q\mu\).
+Taking coefficients gives \eqref{eq:arc} and \(J(\xi)=\lambda(\xi)\).
+The kernel \(J+\mu\) for \(Q\) therefore changes only singleton weights.
+The same applies to \(Y=(1-J-\nu+\lambda)^{-1}\). Left multiplication of
+\((1-J)Y=1+(\nu-\lambda)Y\) by \(Z\) gives \eqref{eq:exterior}.
+\end{proof}
+
+\newpage
+\subsection{Reflection positivity}
+For a word \(w\) let \(w^*\) reverse its letters and interchange
+\(\lambda,\mu\) in each letter, leaving \(\nu\) unchanged. Both \(Q\)
+and \(Y\) are invariant under this operation. This follows by induction on
+length, reversing the blocks and using \eqref{eq:arc} on their interiors.
+
+For \(A=Q\) or \(Y\) define two symmetric kernels on words,
+\[
+ \mathcal E_A(u,v)=A(uv^*),\qquad
+ \mathcal O_A(u,v)=A(u\diamond v^*).
+\]
+Extend the kernels bilinearly to finite real linear combinations of words
+and the word functions linearly. The kernels correspond to an even and an
+odd street length when the two words have equal length.
+
+\begin{lemma}\label{lem:psd}
+Both kernels are positive semidefinite for each of \(Q,Y\). In addition,
+\(\mathcal O_Q(f,f)\ge Q(f)^2\) for every finite linear combination \(f\).
+\end{lemma}
+\begin{proof}
+For \(0\le t\le1\) define a linear operation on words by
+\[
+ T_{A,t}w=\sum_{w=l\xi r} A(l)\lambda(\xi)t^{|r|}\,r .
+\]
+It discards at least one letter. Fix \(A\), put \(f_t=T_{A,t}f\), and
+let \(\sigma_A\) be the weight of the plain singleton, so
+\(\sigma_Q=2\) and \(\sigma_Y=1\). We claim that
+\begin{align}
+ \mathcal E_A(f,f)
+ &= A(f)^2+\int_0^1 t\,\mathcal E_Q(f_t,f_t)\,dt,\label{eq:even}\\
+ \mathcal O_A(f,f)
+ &= \sigma_A A(f)^2+2 A(f)\int_0^1 t Q(f_t)\,dt
+       +\int_0^1 t^2\mathcal O_Q(f_t,f_t)\,dt. \label{eq:odd}
+\end{align}
+
+To check these formulas expand in two words \(u,v\). At the cut in
+\(uv^*\), either no block crosses it or a unique block does.
+No crossing contributes \(A(u)A(v)\). For a crossing, write
+\(u=l\xi r\) and \(v=l'\zeta r'\) at the two endpoints.
+The exterior contributes \(A(l)A(l')\) and the two endpoint weights
+are \(\lambda(\xi)\lambda(\zeta)\). The interior contributes \(Q(r(r')^*)\).
+The remaining factor is
+\[
+ \frac{1}{|r|+|r'|+2}=\int_0^1 t^{|r|+|r'|+1}\,dt.
+\]
+These are exactly the terms in \eqref{eq:even}. With a middle letter
+\(\diamond\), a crossing reaching both sides has one extra interior letter
+and hence an extra factor \(t\). Alternatively the center is a singleton,
+or it is one endpoint of a block reaching just one side. In the last case
+the denominator is \(|r|+2\) on the left, and similarly on the right.
+For example, a block ending at the center contributes
+\[
+ A(v)\sum_{u=l\xi r}\frac{A(l)\lambda(\xi)Q(r)}{|r|+2}
+     =A(v)\int_0^1 t Q(T_{A,t}u)\,dt .
+\]
+Add the reflected case and extend bilinearly to get \eqref{eq:odd}.
+All integrands are polynomials, with only finite sums involved.
+
+\newpage
+Now induct on the maximum length in the support of \(f\), taking the
+zero combination as trivial. When \(f\) is supported on the empty word,
+\(f_t=0\). Otherwise the support lengths in \(f_t\) are smaller. For
+\(A=Q\), \eqref{eq:even} is nonnegative by induction. By
+\eqref{eq:odd} and the inductive bound on \(\mathcal O_Q\),
+\begin{equation}\label{eq:square}
+ \mathcal O_A(f,f)-(\sigma_A-1)A(f)^2
+ \ \ge\ \int_0^1\bigl(A(f)+tQ(f_t)\bigr)^2\,dt\ \ge\ 0 .
+\end{equation}
+Indeed, replace \(\mathcal O_Q(f_t,f_t)\) in \eqref{eq:odd} by its lower
+bound \(Q(f_t)^2\) and complete the square under the integral.
+For \(A=Q\), the coefficient \(\sigma_A-1\) is one. This proves exactly
+the stronger odd bound needed for induction. Now
+\eqref{eq:even} and \eqref{eq:square} with \(A=Y\) give both claims for
+\(Y\), since \(\sigma_Y-1=0\).
+\end{proof}
+
+\subsection{Centering the two marks}
+\begin{proof}[Proof of Theorem~\ref{thm:mirror}]
+Set \(q=p_n(i)\), a rational number. Take all letters plain except
+\[
+  \xi_i=(1-q,-q,1-q),\qquad
+  \xi_j=(-q,1-q,1-q).
+\]
+Since \(i+j=n+1\), this word \(w\) is \(uu^*\) or \(u\diamond u^*\)
+for its left half \(u\). Lemma~\ref{lem:psd} gives \(Y(w)\ge0\).
+For the actual parking sum we obtain
+\begin{align*}
+ Z(w)
+ &=z_n\,\mathbb E_n\bigl[(\ind_{L_i}-q)(1-q-\ind_{L_j})\bigr]\\
+ &=-z_n\Cov_n(\ind_{L_i},\ind_{L_j}).
+\end{align*}
+The first centered factor has mean zero, which accounts for the sign.
+
+Only \(\xi_j\) has \(\nu-\lambda\ne0\), and there the difference is one.
+The prefix before that letter has length \(j-1\) and the suffix is plain.
+Thus \eqref{eq:exterior} reduces to
+\[
+ 0\le Y(w)=-z_n\Cov_n(\ind_{L_i},\ind_{L_j})
+        +z_{j-1}\bigl(p_{j-1}(i)-q\bigr)z_{n-j}.
+\]
+Divide by \(z_n>0\). As \(2\le i\le j-1<n\), the strict increase proved
+in Theorem~\ref{thm:sign} gives the strict inequality in
+\eqref{eq:mirror}.
+\end{proof}
+
+\paragraph{Example.}
+On four spots, \(p_4(2)=87/125\), \(p_4(3)=74/125\), and
+\(50\) of the \(125\) successful words have both spots lucky.
+The covariance is \(-188/15625\). The upper bound in
+\eqref{eq:mirror} is \(-132/15625\), using
+\(z_2z_1/z_4=36/125\) and \(p_2(2)=2/3\).
+
+The reflection argument uses equal distances from opposite ends. For
+a general pair the two half-words in the kernel need not be the same.
+Positive semidefiniteness alone gives no sign for that off-diagonal entry.
+
+\newpage
 \section{Formalization and scope}
 The \href{https://github.com/raqeraw1215/lucky-spot-differences-lean}{companion repository}
 uses Lean~4.33.1 and pins Mathlib at revision \texttt{0df444a360ea}.
@@ -413,7 +622,13 @@ of derivatives and connects them to Mathlib's derivative and difference
 operators. The \repo{THEOREMS.md}{declaration map} links the statements to
 their proofs. The combined result is \texttt{Lucky.lucky\_spot\_theorem}.
 
-\newpage
+The reflected-pair proof starts independently at the same parking model.
+It sums the last car's choices for every position and thus derives the
+weighted recurrence. The proof of Lemma~\ref{lem:psd} uses finite signed
+combinations of evaluations. Its integrals are ordinary real interval
+integrals. The only length comparison used in the final strict sign is
+Theorem~\ref{thm:sign} with \(h=s=1\).
+
 \paragraph{Formal statements.}
 The following entry points are in the namespace \texttt{Lucky}.
 The first argument of the Lean functions \texttt{p} and \texttt{D} is the
@@ -431,6 +646,9 @@ Theorem~\ref{thm:continuous} & \texttt{real\_derivatives}, \texttt{real\_power\_
 Theorem~\ref{thm:sign} & \texttt{higher\_differences}, \texttt{powered\_forward}\\
 Lemma~\ref{lem:delete} (count and preservation) & \texttt{one\_step\_count}, \texttt{hit\_low}\\
 Theorem~\ref{thm:tail} & \texttt{conditioned\_word}, \texttt{tail\_strict}, \texttt{cov\_last\_neg}\\
+Theorem~\ref{thm:mirror} & \texttt{reflected\_bound}, \texttt{cov\_reflected\_neg}\\
+Lemma~\ref{lem:tiles} & \texttt{Mirror.Z\_rule}, \texttt{Mirror.tilings}\\
+Lemma~\ref{lem:psd} & \texttt{Mirror.reflection\_psd}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -441,15 +659,37 @@ indicators. A rational calculation checks both signs for
 \(2\le j\le n,\ 1\le h\le11,\ n+h\le40\). For logarithms it compares
 products of rational numbers. A separate
 \repo{checks/pairs.py}{last-arrival recurrence} finds negative covariance
-for all \(161{,}700\) triples \(2\le i<j\le n\le100\). These finite checks
-are outside the Lean results. They do not establish general pairwise
-negativity or negative association.
+for all \(161{,}700\) triples \(2\le i<j\le n\le100\). A second
+\repo{checks/reflection.py}{check} compares the signed block weights with
+direct simulation and verifies the bound for all \(2{,}401\) reflected
+pairs in this range. The finite experiments do not establish general
+pairwise negativity or negative association.
+
+\newpage
+\paragraph{Checking the last-arrival example.}
+Write \(V\) again for the position of the last car. The split in
+\eqref{eq:last} gives its law and the conditional means
+\[
+ \PP_n(V=k)=\frac{\binom{n-1}{k-1} k F_{k-1}F_{n-k}}{F_n},\qquad
+ \PP_n(L_u\mid V=k)=
+ \begin{cases}
+ p_{k-1}(u),& u<k,\\
+ 1/k,& u=k,\\
+ p_{n-k}(u-k),&u>k .
+ \end{cases}
+\]
+To reproduce the sign discrepancy in Section~5, take the covariance
+of the two functions of \(k\) with this distribution. Compute the
+unconditional joint count by \eqref{eq:last}, setting \(\mu=0\) at the
+two marks and all other weights to one. The script uses exact fractions
+for both calculations.
 
 \paragraph{AI disclosure.}
 OpenAI Codex developed the arguments, wrote the new Lean proofs and
 checks, and drafted this manuscript from a supplied problem statement.
 That statement suggested the polynomial, the sign changes at integers,
 the comparison with interval endpoints and the deletion approach.
+The reflected-pair argument was developed during the follow-up analysis.
 The machine checks concern the formal statements and do not certify
 priority or constitute peer review.
 

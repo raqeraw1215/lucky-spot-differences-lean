@@ -1,33 +1,45 @@
-Source scan passed for 25 Lean files.
-SHA-256 of Lean sources and pins (LF): a90299ee8b4d21c36afa68109d9f4593f979e06ec961276dd0f13c439d7e854d
+Source scan passed for 37 Lean files.
+SHA-256 of Lean sources and pins (LF): c087c027fd1d60bac1c965b5ce4fb3d0bcb2bc14fe3287ea290b9b2e61ff0abe
 $ lake env lean --version
 Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 $ lake build
-✔ [2286/2293] Built conjectures.LuckySpots.Statement (11s)
-✔ [2287/2293] Built Lucky.Calculus (14s)
-✔ [2288/2301] Built Lucky.Roots (16s)
-✔ [2289/2306] Built conjectures.LuckySpots.Expansion (7.3s)
-✔ [2291/2312] Built conjectures.LuckySpots.WordSums (8.9s)
-✔ [2292/2312] Built Lucky.Blocks (13s)
-✔ [2294/2312] Built conjectures.LuckySpots.Binomial (10s)
-✔ [2295/2312] Built conjectures.LuckySpots.Parking (8.3s)
-✔ [2296/2312] Built conjectures.LuckySpots.Cut (9.4s)
-✔ [2297/2312] Built conjectures.LuckySpots.FirstEmpty (9.5s)
-✔ [2298/2312] Built Lucky.Profile (14s)
-✔ [2299/2312] Built conjectures.LuckySpots.CountCut (10s)
-✔ [2300/2312] Built conjectures.LuckySpots.Circle (11s)
-✔ [2301/2312] Built conjectures.LuckySpots.Moments (11s)
-✔ [2302/2312] Built conjectures.LuckySpots.CircleSums (13s)
-✔ [2303/2312] Built conjectures.LuckySpots.Pollak (9.3s)
-✔ [2304/2312] Built conjectures.LuckySpots.Global (8.0s)
-✔ [2305/2312] Built conjectures.LuckySpots.Solution (7.6s)
-✔ [2306/2312] Built Lucky.Model (11s)
-✔ [2307/2312] Built Lucky.Deletion (12s)
-✔ [2308/2312] Built Lucky.Differences (12s)
-✔ [2309/2312] Built Lucky.Operators (12s)
-✔ [2310/2312] Built Lucky.Conditioning (13s)
-✔ [2311/2312] Built Lucky (12s)
-Build completed successfully (2312 jobs).
+✔ [2236/2260] Built Lucky.Mirror.Words (11s)
+✔ [2237/2260] Built conjectures.LuckySpots.Statement (9.9s)
+✔ [2238/2260] Built Lucky.Roots (12s)
+✔ [2239/2261] Built Lucky.Calculus (11s)
+✔ [2240/2266] Built Lucky.Mirror.Series (6.6s)
+✔ [2286/2315] Built conjectures.LuckySpots.WordSums (7.5s)
+✔ [2288/2315] Built conjectures.LuckySpots.Expansion (6.9s)
+✔ [2293/2331] Built Lucky.Mirror.Tiles (6.2s)
+✔ [2340/2400] Built Lucky.Blocks (9.7s)
+✔ [2733/2770] Built conjectures.LuckySpots.Parking (6.6s)
+✔ [2744/2770] Built conjectures.LuckySpots.Binomial (7.8s)
+✔ [2745/2770] Built conjectures.LuckySpots.FirstEmpty (7.1s)
+✔ [2746/2770] Built Lucky.Profile (9.5s)
+✔ [2747/2770] Built conjectures.LuckySpots.Cut (6.8s)
+✔ [2748/2770] Built Lucky.Mirror.Forms (11s)
+✔ [2749/2770] Built conjectures.LuckySpots.CountCut (7.1s)
+✔ [2750/2770] Built Lucky.Mirror.Boundary (9.3s)
+✔ [2751/2770] Built conjectures.LuckySpots.Circle (6.7s)
+✔ [2752/2770] Built conjectures.LuckySpots.Moments (7.8s)
+✔ [2753/2770] Built Lucky.Mirror.Quadratic (8.4s)
+✔ [2754/2770] Built conjectures.LuckySpots.CircleSums (6.0s)
+✔ [2755/2770] Built conjectures.LuckySpots.Pollak (6.0s)
+✔ [2756/2770] Built Lucky.Mirror.Positive (9.0s)
+✔ [2757/2770] Built conjectures.LuckySpots.Global (6.6s)
+✔ [2758/2770] Built conjectures.LuckySpots.Solution (6.2s)
+✔ [2759/2770] Built Lucky.Model (7.9s)
+✔ [2760/2770] Built Lucky.Mirror.Score (8.9s)
+✔ [2761/2770] Built Lucky.Deletion (8.9s)
+✔ [2762/2770] Built Lucky.Differences (9.1s)
+✔ [2763/2770] Built Lucky.Mirror.Last (8.5s)
+✔ [2764/2770] Built Lucky.Operators (9.3s)
+✔ [2765/2770] Built Lucky.Conditioning (9.5s)
+✔ [2766/2770] Built Lucky.Mirror.Enumeration (8.1s)
+✔ [2767/2770] Built Lucky.Mirror.Center (7.6s)
+✔ [2768/2770] Built Lucky.Mirror.Result (8.4s)
+✔ [2769/2770] Built Lucky (9.1s)
+Build completed successfully (2770 jobs).
 mathlib 0df444a360eaa60ab8c11dca51a86af692955474
 plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
 LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
@@ -83,7 +95,19 @@ $ lake env lean Audit.lean
 'Lucky.powered_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Lucky.higher_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Lucky.lucky_spot_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
-All 45 declarations use only the allowed standard axioms.
+'Lucky.Mirror.Z_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.Mirror.tilings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.Mirror.Renewal.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.Mirror.Tiling.even_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.Mirror.Tiling.odd_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.Mirror.reflection_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.Mirror.reflection_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.Mirror.singleton_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.Mirror.reflected_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.Mirror.Z_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.reflected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lucky.cov_reflected_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 57 declarations use only the allowed standard axioms.
 $ lake env leanchecker --verbose Lucky conjectures.LuckySpots
 replaying conjectures.LuckySpots.WordSums
 replaying conjectures.LuckySpots.Statement
@@ -104,10 +128,22 @@ replaying Lucky.Roots
 replaying Lucky.Profile
 replaying Lucky.Operators
 replaying Lucky.Model
+replaying Lucky.Mirror.Words
+replaying Lucky.Mirror.Tiles
+replaying Lucky.Mirror.Series
+replaying Lucky.Mirror.Score
+replaying Lucky.Mirror.Result
+replaying Lucky.Mirror.Quadratic
+replaying Lucky.Mirror.Positive
+replaying Lucky.Mirror.Last
+replaying Lucky.Mirror.Forms
+replaying Lucky.Mirror.Enumeration
+replaying Lucky.Mirror.Center
+replaying Lucky.Mirror.Boundary
 replaying Lucky.Differences
 replaying Lucky.Deletion
 replaying Lucky.Conditioning
 replaying Lucky.Calculus
 replaying Lucky.Blocks
-Lean kernel replay passed for all 24 project and vendored modules.
+Lean kernel replay passed for all 36 project and vendored modules.
 Verification passed.

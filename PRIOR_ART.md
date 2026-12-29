@@ -113,6 +113,32 @@ functions”, “dependence”, “negative covariance”, and for the declarati
 The apparent forward-difference match in Wang's file is in the proof of an
 Abel binomial identity. The search did not turn up the length-sign theorem.
 
+## Follow-up on reflection (29 December 2026 UTC)
+
+After the first release I searched specifically for a pair of spots at equal
+distances from opposite ends. Queries included “lucky spots” with “reflection”,
+“symmetric positions”, “mirror”, “negative covariance”, “positive semidefinite”,
+“noncrossing”, and “parking functions” with “reflection positivity”, as well
+as the same terms in GitHub code, commit and issue searches. I also checked
+the arXiv full-text matches and recent preprints.
+
+The [reflection formula in ProveIt](https://github.com/VladimirReshetnikov/ProveIt/blob/94c980c0da840398294a78096fc78021a4150b37/SetTheory/Cardinals/docs/reports/enumerative-combinatorics/lucky-parking-spots/article.tex)
+gives the **sum** of the two reflected marginal counts. It does not specify
+their joint count. The weighted last-arrival split extends the one-mark split
+in that report. The block decomposition, the two positive semidefinite
+kernels and the quantitative covariance bound in Section 6 were not found
+in the inspected material. The result concerns reflected pairs and does not
+imply a sign for all off-diagonal entries of either kernel.
+
+The negative-correlation result in [A Probabilistic Parking Process and Labeled
+IDLA, Section 5](https://arxiv.org/pdf/2501.11718#page=22) concerns successful
+parking by cars under a different random process with a specified preference
+list. [Lucky Cars and the Quicksort Algorithm](https://arxiv.org/abs/2306.13065)
+studies a count of lucky cars. [Pattern avoidance classes of parking permutations
+with fixed lucky sets](https://arxiv.org/abs/2611.07267) imposes conditions on
+the outcome permutation and the lucky car set. These are different random
+variables or sample spaces.
+
 The public contribution claimed here is the argument and its verified
 implementation. The counts, basic deletion mechanism and comparison along a
 fixed street are credited above. The supplied problem already suggested the

@@ -2,7 +2,7 @@
 from fractions import Fraction as Q
 from functools import cache
 from itertools import product
-from math import factorial, prod
+from math import comb, factorial, prod
 from random import Random
 
 from exact import park
@@ -109,9 +109,37 @@ def check_bound(N=100):
     print("The centered identities agree with the marked counts through n=15.")
 
 
+def explore_off_diagonal(N=100):
+    """Test the same inequality outside the domain of the reflection theorem."""
+    strict = equal = 0
+    for n in range(3, N+1):
+        total = marked(n, ())
+        for j in range(3, n+1):
+            # z_{j-1} z_{n-j}/z_n = scale * prefix / total.
+            scale = n * comb(n-1, j-1) * marked(n-j, ())
+            prefix = marked(j-1, ())
+            b = marked(n, (j,))
+            for i in range(2, j):
+                if i+j == n+1:
+                    continue
+                a = marked(n, (i,))
+                gap = a * (b - prefix * scale) - total * (
+                    marked(n, (i, j)) - scale * marked(j-1, (i,)))
+                # gap is total^2 times the proposed upper bound minus the covariance.
+                if j == n:
+                    assert gap == 0
+                    equal += 1
+                else:
+                    assert gap > 0
+                    strict += 1
+    print(f"Other positions through n={N}: {strict} strict bounds and {equal} last-spot equalities.")
+    print("The interior off-diagonal bound is only a finite observation.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Use Python without -O.")
     check_signed_weights()
     check_kernels()
     check_bound()
+    explore_off_diagonal()

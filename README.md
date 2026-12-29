@@ -1,6 +1,6 @@
 # Higher differences and dependence for lucky parking spots
 
-[Paper (PDF)](paper/main.pdf) · [Main theorem](Lucky.lean#L24) · [Proof map](THEOREMS.md) · [Verification log](logs/verification.txt) · [Prior work](PRIOR_ART.md)
+[Paper (PDF)](paper/main.pdf) · [Main theorem](Lucky.lean#L25) · [Reflected pairs](Lucky/Mirror/Result.lean#L76) · [Proof map](THEOREMS.md) · [Verification log](logs/verification.txt) · [Prior work](PRIOR_ART.md)
 
 A car takes the first vacant spot at or to the right of its preference. Choose
 uniformly among the preference words of length $n$ for which all cars park.
@@ -44,6 +44,20 @@ For example, $6$ of the $9$ successful three-car words with a lucky last spot
 also have a lucky second spot. Without conditioning, the second spot is lucky
 in $11$ of $16$ words. The covariance is $-3/256$.
 
+### An interior pair
+
+For **reflected spots** $2\le i<j$ with $i+j=n+1$, the two indicators have
+strictly negative covariance. Write $z_k=(k+1)^{k-1}/k!$ for $k\ge1$ and $z_0=1$.
+Theorem 8 gives the quantitative bound
+
+$$
+\operatorname{Cov}(\mathbf 1_{L_i},\mathbf 1_{L_j})
+\le -\frac{z_{j-1}z_{n-j}}{z_n}\bigl(p_n(i)-p_{j-1}(i)\bigr)<0.
+$$
+
+For instance, at $n=4$ the covariance of spots 2 and 3 is $-188/15625$
+and the upper bound is $-132/15625$.
+
 ## How the proof works
 
 The [one-spot count](vendor/romman/README.md) gives a polynomial in $x=n+1$
@@ -53,6 +67,12 @@ logarithmic derivative, each zero pairs with a unit interval. Subtracting the
 left-endpoint reciprocal leaves a positive function whose negative derivative
 is $1/((y-1)y^2)$. Products, sums and subtraction of positive translates give
 the sign theorem. Equal insertion multiplicities give the conditional identity.
+
+For reflected pairs, give each spot separate weights for lucky and unlucky
+outcomes. A recursion at the last occupied spot leads to a decomposition
+into consecutive blocks. Cutting through the middle gives a positive
+semidefinite quadratic form. Reflecting a centered mark turns its diagonal
+inequality into the displayed covariance bound.
 
 The development uses ordered preference lists and the greedy rule all the
 way through. The [finite uniform model](Lucky/Model.lean) and
@@ -75,9 +95,9 @@ lake env lean Audit.lean
 ```
 
 The default target imports the whole proof. [Audit.lean](Audit.lean) prints the
-axioms of 45 declarations. The recorded clean build uses only `propext`,
+axioms of 57 declarations. The recorded clean build uses only `propext`,
 `Classical.choice` and `Quot.sound`. For an automated build, dependency check
-and Lean kernel replay of all 24 project and vendored modules, run
+and Lean kernel replay of all 36 project and vendored modules, run
 
 ```sh
 python checks/verify.py --replay
@@ -91,6 +111,7 @@ against its pinned GitHub source and needs network access.
 ```sh
 python checks/exact.py
 python checks/pairs.py
+python checks/reflection.py
 python checks/upstream.py
 ```
 
@@ -105,7 +126,8 @@ from the repository root. Sources, scope and checks are described in
 The single-spot enumeration, the polynomial-form conjecture and the basic
 last-request deletion observation have predecessors. This work focuses on
 all orders in the length variable, their real extension and the resulting
-conditional strict inequality. No universal priority claim is made.
+conditional strict inequality. It also proves the reflected-pair theorem via a
+weighted enumeration. No universal priority claim is made.
 
 The [separate pair experiment](checks/pairs.py) finds negative covariance for
 all $2\le i<j\le n\le100$. This computation does not prove a general theorem

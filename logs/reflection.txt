@@ -1,0 +1,6 @@
+140 signed color words through length 6: simulator, last split and tiles agree.
+Four 40 by 40 reflection matrices passed exact positive semidefiniteness tests.
+2401 reflected pairs through n=100 satisfy the quantitative bound.
+The centered identities agree with the marked counts through n=15.
+Other positions through n=100: 154448 strict bounds and 4851 last-spot equalities.
+The interior off-diagonal bound is only a finite observation.

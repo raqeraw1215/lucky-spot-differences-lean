@@ -4,7 +4,7 @@ The [paper](paper/main.pdf) uses one-based spots. In the namespace `Lucky`,
 `p j n` is the probability at the fixed spot j on a street of length n,
 `D j n` is its deficit, and `delta h f n` is the forward difference of order h.
 Only values at lengths at least j occur in the conclusions. The entry point is
-[`Lucky.lucky_spot_theorem`](Lucky.lean#L24).
+[`Lucky.lucky_spot_theorem`](Lucky.lean#L25).
 
 ## Parking and enumeration
 
@@ -31,7 +31,7 @@ Only values at lengths at least j occur in the conclusions. The entry point is
 | Theorem 6 with Mathlib's iterated derivative | `real_derivatives` | [Operators](Lucky/Operators.lean#L36) |
 | Theorem 6, arbitrary positive steps | `NegSlope.decreases`, `StrictCM.drop`, `real_log_differences`, `real_power_differences` | [Calculus](Lucky/Calculus.lean#L112), [Profile](Lucky/Profile.lean#L65) |
 | Sampling at length plus one and identifying the sign | `log_match`, `extension_match`, `unit_steps` | [Differences](Lucky/Differences.lean#L21) |
-| Theorem 1, including n = j and j = 2 | `deficit_pos`, `log_differences`, `power_differences`, `deficit_differences`, `higher_differences` | [Differences](Lucky/Differences.lean), [Lucky](Lucky.lean#L15) |
+| Theorem 1, including n = j and j = 2 | `deficit_pos`, `log_differences`, `power_differences`, `deficit_differences`, `higher_differences` | [Differences](Lucky/Differences.lean), [Lucky](Lucky.lean#L16) |
 | Theorem 1 with Mathlib's forward difference | `delta_eq_fwdDiff`, `powered_forward` | [Operators](Lucky/Operators.lean) |
 
 In the proof of Lemma 4, `b i` in Lean denotes the root in the interval
@@ -55,6 +55,28 @@ The manuscript describes the inverse insertion as a bijection. Lean proves its
 counting content for every predicate via an interleaving sum, together with
 the word-level criterion and preservation of all earlier marks. The finite
 experiments and the historical search are separate from the Lean results.
+
+## Reflected spots
+
+Here the short names are in `Lucky.Mirror` unless the full name is given.
+The indicator variables and their covariance are the ones defined for Theorem 2.
+
+| Manuscript claim | Lean declarations | Source |
+|---|---|---|
+| Equation (9), labeled scores and the last vacancy | `grade_split`, `W_last`, `vacancy_cut`, `grade_last` | [Score](Lucky/Mirror/Score.lean) |
+| Interleavings, final request weight, normalization | `final_partition`, `contribution_sum`, `sum_charge`, `raw_partition`, `Z_rule` | [Last](Lucky/Mirror/Last.lean), [Enumeration](Lucky/Mirror/Enumeration.lean) |
+| Convolution, length derivation and kernel algebra | `conv_assoc`, `marked`, `D_conv`, `renewal_exists`, `kernel_deriv` | [Words](Lucky/Mirror/Words.lean), [Series](Lucky/Mirror/Series.lean) |
+| Lemma 9, including (10) and (11) | `tilings`, `Renewal.split`, `inner_rev`, `outer_rev` | [Tiles](Lucky/Mirror/Tiles.lean) |
+| Finite combinations of half-words and integral interchange | `Supported`, `Supported.integrate`, `Supported.lower` | [Forms](Lucky/Mirror/Forms.lean) |
+| Equations (12) and (13) | `Tiling.even`, `Tiling.odd`, `Tiling.even_quad`, `Tiling.odd_quad` | [Boundary](Lucky/Mirror/Boundary.lean), [Quadratic](Lucky/Mirror/Quadratic.lean) |
+| Lemma 10 and (14) | `reflection_psd`, `reflection_diagonal` | [Positive](Lucky/Mirror/Positive.lean) |
+| Centered indicator product and the single exceptional exterior weight | `Z_one`, `Z_pair`, `singleton_correction`, `reflected_nonnegative` | [Center](Lucky/Mirror/Center.lean), [Result](Lucky/Mirror/Result.lean) |
+| Theorem 8, bound and strict sign | `Lucky.reflected_bound`, `Lucky.cov_reflected_neg` | [Result](Lucky/Mirror/Result.lean#L76) |
+
+The normalized total $z_k$ is `Lucky.Mirror.norm k`. The inner and exterior
+sums $Q,Y$ of Lemma 9 are the witnesses called `V` and `P` in the code.
+The finite signed combinations are represented by linear evaluations on word
+functions, with the maximum length as an explicit induction parameter.
 
 [Audit.lean](Audit.lean) queries the headline declarations. The checked output
 is in [logs/verification.txt](logs/verification.txt).
